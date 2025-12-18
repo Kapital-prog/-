@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+
+<!-- WICHTIG für Android -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>መቀመሪ</title><title>simple calculater</title>
+
+<style>
+body{
+  background-color: rgb(1, 24, 106);
+  margin:0;
+  font-family: Tahoma;
+}
+
+.section{
+  padding:20px;
+}
+
+.Thema{
+  color:white;
+  font-size:40px;
+  text-align:center;
+}
+
+.rechner{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  max-width:500px;
+  margin:auto;
+}
+
+.box{
+  padding:15px;
+  border-radius:10px;
+}
+
+.addition{ background:yellow; }
+.subtraktion{ background:blue; }
+.multiplikation{ background:black; color:white; }
+.division{ background:green; }
+
+h3{
+  font-size:28px;
+  text-align:center;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  font-size:18px;
+  text-align:center;
+  border-radius:8px;
+  border:none;
+  background:black;
+  color:white;
+}
+
+button{
+  width:100%;
+  margin-top:12px;
+  padding:14px;
+  font-size:28px;
+  background:chocolate;
+  color:white;
+  border:none;
+  border-radius:10px;
+}
+
+p{
+  margin-top:12px;
+  font-size:20px;
+  color:white;
+  border:2px solid white;
+  padding:8px;
+  text-align:center;
+}
+
+span{
+  color:rgb(255,0,247);
+}
+</style>
+</head>
+
+<body>
+<div class="section">
+
+<h2 class="Thema">መ ቀ መ ሪ</h2>
+
+<div class="rechner">
+
+<div class="box addition">
+  <h3>ዝ ተ ፀ መ ሮ</h3>
+  <input id="a" type="number" placeholder="ቁጽሪ 1">
+  <input id="b" type="number" placeholder="ቁጽሪ 2">
+  <button onclick="add()">+</button>
+  <p>መ ል ሲ: <span id="res">0</span></p>
+</div>
+
+<div class="box subtraktion">
+  <h3>ዝ ገ ደ ሎ</h3>
+  <input id="menuend" type="number" placeholder="ቁጽሪ 1">
+  <input id="menuend_1" type="number" placeholder="ቁጽሪ 2">
+  <button onclick="sub()">-</button>
+  <p>መ ል ሲ: <span id="differenz">0</span></p>
+</div>
+
+<div class="box multiplikation">
+  <h3>ዝ ረ በ ሖ</h3>
+  <input id="mul_a" type="number" placeholder="ቁጽሪ 1">
+  <input id="mul_b" type="number" placeholder="ቁጽሪ 2">
+  <button onclick="mul()">×</button>
+  <p>መ ል ሲ: <span id="produkt">0</span></p>
+</div>
+
+<div class="box division">
+  <h3>ዝ ተ መ ቀ ሎ</h3>
+  <input id="div_a" type="number" placeholder="ቁጽሪ 1">
+  <input id="div_b" type="number" placeholder="ቁጽሪ 2">
+  <button onclick="div()">÷</button>
+  <p>መ ል ሲ: <span id="quotient">0</span></p>
+</div>
+
+</div>
+</div>
+
+<script>
+function add(){
+  res.innerText = Number(a.value) + Number(b.value);
+}
+function sub(){
+  differenz.innerText = Number(menuend.value) - Number(menuend_1.value);
+}
+function mul(){
+  produkt.innerText = Number(mul_a.value) * Number(mul_b.value);
+}
+function div(){
+  if(Number(div_b.value)===0){
+    quotient.innerText="Fehler";
+  } else {
+    quotient.innerText = Number(div_a.value)/Number(div_b.value);
+  }
+}
+</script>
+
+</body>
+</html>
